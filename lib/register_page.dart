@@ -1118,13 +1118,14 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
 
                   const SizedBox(height: 24),
-                  _buildNextButton('Create Account', () {
-                    print("CLICKED");
+                  _buildNextButton('Continue', () {
+                    setState(() => _autoValidate2 = true);
 
-                    final isValid = _formKey3.currentState?.validate();
-                    print("VALID: $isValid");
+                    final ok = _formKey2.currentState?.validate() ?? false;
 
-                    register(); // force
+                    if (!ok) return;
+
+                    _nextPage();
                   }),
                 ],
               ),
